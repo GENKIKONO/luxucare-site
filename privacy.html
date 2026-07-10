@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ja">
+<!--
+  LuxuCare コーポレートサイト / プライバシーポリシー（草案）
+  ※ 法的文面は元気さんの最終確認が必要です。
+  index.html と同じデザイン変数・方眼紙背景・header/footer 構成。
+-->
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>プライバシーポリシー | LuxuCare株式会社</title>
+<meta name="description" content="LuxuCare株式会社コーポレートサイトのプライバシーポリシーです。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fbfaf5;
+  --grid:rgba(60,70,100,.055);
+  --ink:#33394a;
+  --body:#565e73;
+  --blue:#4f7df0;
+  --blue-deep:#2f5cd8;
+  --blue-pale:#eef3ff;
+  --line:#33394a;
+  --maru:'Zen Maru Gothic',sans-serif;
+  --sans:'Noto Sans JP',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--maru);font-weight:500;color:var(--ink);
+  background-color:var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:28px 28px;
+  line-height:2.1;font-size:15px;-webkit-font-smoothing:antialiased;
+}
+.num{font-weight:500}
+.wrap{max-width:720px;margin:0 auto;padding:0 22px}
+
+header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(251,250,245,.92);backdrop-filter:blur(8px);
+  border-bottom:2px solid var(--ink);
+}
+.head-in{max-width:720px;margin:0 auto;padding:12px 22px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-weight:900;font-size:18px;color:var(--ink);text-decoration:none;letter-spacing:.04em}
+.brand small{font-size:10px;font-weight:700;color:var(--blue);display:block;letter-spacing:.2em;line-height:1.4}
+.head-cta{
+  font-weight:700;font-size:12px;color:var(--paper);background:var(--ink);
+  text-decoration:none;border-radius:999px;padding:9px 18px;border:2px solid var(--ink);
+  transition:background .2s ease,color .2s ease;
+}
+.head-cta:hover{background:var(--paper);color:var(--ink)}
+
+main{padding:64px 0 90px}
+.doc{
+  background:#fff;border:2.5px solid var(--line);border-radius:20px;
+  padding:40px 28px;
+}
+@media(min-width:720px){.doc{padding:52px 48px}}
+h1{font-weight:900;font-size:clamp(22px,5.6vw,28px);letter-spacing:.06em;line-height:1.9;text-align:center}
+.date{
+  text-align:center;font-family:var(--sans);font-size:12px;color:var(--body);
+  margin:10px 0 8px;
+}
+.lead{font-size:13.5px;color:var(--body);line-height:2.25;margin:26px 0 8px}
+h2{
+  font-weight:900;font-size:16.5px;letter-spacing:.04em;line-height:1.9;
+  margin:38px 0 10px;padding-left:14px;border-left:4px solid var(--blue);
+}
+p,li{font-size:13.5px;color:var(--body);line-height:2.25}
+ul{padding-left:22px;margin:8px 0}
+li{margin:2px 0}
+a{color:var(--blue-deep);font-weight:700}
+.info-table{
+  width:100%;border-collapse:collapse;font-size:13px;margin-top:10px;
+  background:#fff;border:1.5px solid #d5d9e6;border-radius:12px;overflow:hidden;
+}
+.info-table th{
+  text-align:left;vertical-align:top;white-space:nowrap;font-weight:900;font-size:12px;
+  padding:13px 14px;background:var(--blue-pale);border-bottom:1.5px solid #d5d9e6;width:110px;
+}
+.info-table td{padding:13px 16px 13px 6px;border-bottom:1.5px solid #d5d9e6;line-height:2;color:var(--body)}
+.info-table tr:last-child th,.info-table tr:last-child td{border-bottom:none}
+
+footer{
+  border-top:2.5px solid var(--ink);background:var(--paper);
+  padding:38px 22px 46px;font-size:12px;color:var(--body);
+}
+.foot-in{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+.foot-brand{font-weight:900;font-size:16px;color:var(--ink)}
+.foot-nav{display:flex;gap:16px;flex-wrap:wrap;font-weight:700}
+.foot-nav a{color:var(--ink);text-decoration:none}
+.foot-nav a:hover{color:var(--blue-deep)}
+.foot-links{display:flex;gap:18px;flex-wrap:wrap}
+.foot-links a{color:var(--body);text-decoration:none;border-bottom:1.5px solid #cfd4e2;font-weight:500}
+.foot-links a:hover{color:var(--ink);border-color:var(--ink)}
+a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="head-in">
+    <a class="brand" href="/">LuxuCare<small>ラグジュケア</small></a>
+    <a class="head-cta" href="https://aiohub.jp/o/luxucare/ai" target="_blank" rel="noopener">お問い合わせ</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="doc">
+      <h1>プライバシーポリシー</h1>
+      <p class="date">制定日: <span class="num">2026</span>年<span class="num">7</span>月<span class="num">10</span>日</p>
+
+      <p class="lead">LuxuCare株式会社（以下「当社」といいます）は、当社が運営するコーポレートサイト（luxucare.co.jp、以下「本サイト」といいます）における利用者の情報の取り扱いについて、以下のとおりプライバシーポリシーを定めます。なお、当社が提供するサービス「AIOHub」における情報の取り扱いについては、<a href="https://aiohub.jp/privacy" target="_blank" rel="noopener">AIOHubのプライバシーポリシー</a>が適用されます。</p>
+
+      <h2>1. 適用範囲</h2>
+      <p>本ポリシーは、本サイトの閲覧に関して適用されます。本サイトから遷移する外部サービス（AIOHubのAI窓口を含みます）における情報の取り扱いについては、各サービスのプライバシーポリシーが適用されます。</p>
+
+      <h2>2. 取得する情報</h2>
+      <p>本サイトには、氏名やメールアドレス等を入力するフォームは設置していません。本サイトの閲覧にあたり、本サイトの提供・保守・利用状況の把握等のため、アクセスログ（IPアドレス、アクセス日時、参照元URL等）や端末情報・ブラウザ情報が、当社または本サイトのホスティング事業者により自動的に記録される場合があります。また、本サイトが利用する外部サービスによって、Cookieおよびこれに類する技術が使用される場合があります。</p>
+
+      <h2>3. 利用目的</h2>
+      <p>取得した情報は、次の目的の範囲内で利用します。</p>
+      <ul>
+        <li>本サイトの提供・維持・改善のため</li>
+        <li>本サイトの利用状況の分析のため</li>
+        <li>不正アクセスの防止その他セキュリティ確保のため</li>
+        <li>障害発生時の原因調査・対応のため</li>
+      </ul>
+
+      <h2>4. 外部サービスの利用</h2>
+      <p>本サイトは、表示のために外部サービスを利用しており、これに伴い利用者のブラウザから当該サービス提供者へ情報が送信される場合があります。</p>
+      <ul>
+        <li>Google Fonts（フォントの配信。提供: Google LLC）</li>
+        <li>ホスティングサービス（本サイトの配信基盤）</li>
+      </ul>
+      <p>また、本サイトのお問い合わせは、当社が運営する外部サービス「AIOHub」のAI窓口で受け付けています。AI窓口の利用にあたっては、AIOHubの<a href="https://aiohub.jp/privacy" target="_blank" rel="noopener">プライバシーポリシー</a>および利用規約が適用されます。</p>
+
+      <h2>5. 第三者提供</h2>
+      <p>当社は、法令に基づく場合を除き、本人の同意なく個人情報を第三者に提供しません。</p>
+
+      <h2>6. 安全管理措置</h2>
+      <p>当社は、取得した情報の漏えい、滅失またはき損の防止その他の安全管理のために、必要かつ適切な措置を講じます。</p>
+
+      <h2>7. 開示等の請求</h2>
+      <p>当社が保有する個人情報について、本人から開示、訂正、利用停止等の請求があった場合には、法令に従い適切に対応します。請求は、下記のAI窓口からお申し出いただくか、下記所在地への郵送により受け付けます。AI窓口でお申し出いただいた場合は、担当者から本人確認および手続きのご案内を差し上げます。</p>
+
+      <h2>8. 本ポリシーの改定</h2>
+      <p>当社は、法令の改正や運用の変更に応じて、本ポリシーを改定することがあります。改定後のポリシーは、本サイトに掲載した時点から適用されます。</p>
+
+      <h2>9. 事業者情報・問い合わせ先</h2>
+      <table class="info-table">
+        <tr><th>事業者名</th><td>LuxuCare株式会社</td></tr>
+        <tr><th>代表者</th><td>代表取締役 河野 元気</td></tr>
+        <tr><th>所在地</th><td>〒<span class="num">781-8136</span> 高知県高知市一宮西町四丁目<span class="num">19</span>番<span class="num">24</span>号</td></tr>
+        <tr><th>問い合わせ</th><td><a href="https://aiohub.jp/o/luxucare/ai" target="_blank" rel="noopener">AI窓口</a>にて受け付けています（開示等の請求は、上記所在地への郵送でも受け付けます）</td></tr>
+      </table>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="foot-in">
+    <div class="foot-brand">LuxuCare株式会社</div>
+    <div>挑戦こそ、最高の贅沢。</div>
+    <div class="foot-nav">
+      <a href="/#services">事業内容</a>
+      <a href="/#philosophy">理念</a>
+      <a href="/#company">会社概要</a>
+      <a href="https://aiohub.jp/o/luxucare/ai" target="_blank" rel="noopener">お問い合わせ</a>
+    </div>
+    <div>〒<span class="num">781-8136</span> 高知県高知市一宮西町四丁目<span class="num">19</span>番<span class="num">24</span>号</div>
+    <div class="foot-links">
+      <a href="/privacy">プライバシーポリシー</a>
+      <a href="https://aiohub.jp" target="_blank" rel="noopener">AIOHub</a>
+    </div>
+    <div>© <span class="num">2025</span>-<span class="num">2026</span> LuxuCare Inc.</div>
+  </div>
+</footer>
+
+</body>
+</html>
