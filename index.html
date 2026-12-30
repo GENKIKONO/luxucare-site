@@ -189,7 +189,9 @@ header{
 .memo-row p{font-size:14px;line-height:2}
 .memo-row.think{background:var(--blue-pale);border-top:2px dashed #b9c8ee}
 .memo-row.think b{color:var(--blue-deep)}
-.memo-row.think p{font-size:16px;font-weight:700}
+.memo-row ul{list-style:none;display:grid;gap:8px;margin-top:2px}
+.memo-row li{position:relative;padding-left:18px;font-size:15.5px;font-weight:700;line-height:1.9}
+.memo-row li::before{content:"";position:absolute;left:2px;top:.75em;width:7px;height:7px;border-radius:50%;background:var(--blue)}
 .memo-next{text-align:center;font-weight:900;font-size:13.5px;letter-spacing:.1em;margin:22px 0 14px}
 .memo-next::after{content:"▼";display:block;font-size:13px;line-height:1.2;color:var(--blue)}
 .memo-voices{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
@@ -198,6 +200,15 @@ header{
 .overlap-key+.overlap-lead{margin-top:12px}
 .worry{max-width:660px;margin:44px auto 0;background:#fff;border:2px dashed #c6cddd;border-radius:20px;padding:26px 24px}
 .worry h3{text-align:center;font-weight:900;font-size:clamp(18px,5vw,22px);line-height:1.8;margin-bottom:8px}
+.worry-duo{display:grid;grid-template-columns:1fr 1fr;margin:14px 0 20px}
+.worry-duo>div{display:flex;flex-direction:column;align-items:center;padding:0 clamp(5px,2vw,18px)}
+.worry-duo>div+div{border-left:2px dashed #c6cddd}
+.worry .worry-think{flex:1;display:flex;flex-direction:column;justify-content:center;width:100%;max-width:230px;background:#f0f0ee;border:2px dashed var(--line);border-radius:16px;padding:10px 8px;font-size:clamp(11.5px,3.1vw,13.5px);font-weight:700;line-height:1.8;color:var(--ink);text-align:center}
+.worry-face{width:clamp(92px,27vw,124px);aspect-ratio:1;border:2.5px solid var(--line);border-radius:50%;overflow:hidden;background:#fff;margin-top:26px;position:relative}
+.worry-duo>div{position:relative}
+.worry-think::after{content:"";align-self:center;width:9px;height:9px;border:2px solid var(--line);border-radius:50%;background:#f0f0ee;position:absolute;margin-top:0;bottom:calc(clamp(92px,27vw,124px) + 32px)}
+.worry-face svg{display:block;width:100%;height:100%}
+.worry-duo small{font-size:11.5px;font-weight:700;line-height:1.6;margin-top:6px}
 .worry p{font-size:13.5px;line-height:2.2;color:var(--body)}
 .overlap-lead{font-size:14px;line-height:2.3;color:var(--body);max-width:560px;margin:30px auto 28px}
 
@@ -565,18 +576,18 @@ a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 
     <div class="memo rv">
       <div class="memo-who"><span class="avatar" role="img" aria-label="社員さん"><svg viewBox="0 0 120 120"><use href="#staff"/></svg></span><span>社員さんの、ある日の記録</span></div>
-      <div class="memo-row"><b>したこと</b><p>見積もりを作成。外注を1社追加。</p></div>
-      <div class="memo-row think"><b>考えたこと</b><p>納期が短い。急いで雑になるより、手を借りて、いつもの仕上がりを守りたい。</p></div>
+      <div class="memo-row"><b>したこと</b><p>見積もりを作成。</p></div>
+      <div class="memo-row think"><b>考えたこと</b><ul><li>作る前に、材料の単価が変わっていないか、現場の田中さんに確認。</li><li>外注さんの空きは、毎月20日までに電話で聞いておかないと、間に合わない。</li></ul></div>
     </div>
     <p class="memo-next rv">これを読むと</p>
     <div class="memo-voices rv">
       <div class="msg">
         <span class="avatar av-owner" role="img" aria-label="経営者さん"></span>
-        <div><span class="who-tag">経営者さん</span><div class="bubble">仕上がりを大事に考えて、決めてくれていたんですね。</div></div>
+        <div><span class="who-tag">経営者さん</span><div class="bubble">毎回、そこまで確かめてから作ってくれていたんですね。</div></div>
       </div>
       <div class="msg me">
         <span class="avatar av-kono" role="img" aria-label="LuxuCare 河野"></span>
-        <div><span class="who-tag" style="text-align:right">LuxuCare 河野</span><div class="bubble">その考え方、ほかの仕事でも活かせそうですね。</div></div>
+        <div><span class="who-tag" style="text-align:right">LuxuCare 河野</span><div class="bubble">この段取り、ほかの人が見積もりを作るときにも役立ちそうですね。</div></div>
       </div>
     </div>
     <p class="memo-ex rv">※ 説明のためにつくった例です</p>
@@ -586,7 +597,11 @@ a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 
     <div class="worry rv">
       <h3>でも、書くと<span class="nb">角が立ちそう。</span></h3>
-      <p>考えたことを書いたら、文句だと思われないか。こんなことを聞いたら、迷惑じゃないか。そう思うと、手が止まります。だから、気をつかわずに入れられて、気軽に使えるところまで、仕組みにする必要があると考えました。</p>
+      <div class="worry-duo">
+        <div><p class="worry-think"><span><span class="ib">こんなことを</span><span class="ib">書いたら、</span><br><span class="ib">角が立つかな。</span></span></p><span class="worry-face"><svg viewBox="0 0 120 120" aria-hidden="true"><g stroke="#1f3355" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path fill="#4d6488" d="M31 74C23 40 34 17 60 17s37 23 29 57c-2 9-8 13-13 13H44c-5 0-11-4-13-13z"/><path fill="#8fb6d9" d="M20 122c2-19 15-26 29-28h22c14 2 27 9 29 28z"/><path fill="#fff" d="M48 93l12 15 12-15z"/><path fill="#fde6c6" d="M52 78v15c2 6 14 6 16 0V78z"/><path fill="#fde6c6" d="M37 54c0-15 9-24 23-24s23 9 23 24c0 18-10 31-23 31S37 72 37 54z"/><path fill="#4d6488" d="M36 56c0-19 9-29 25-29 15 0 23 10 23 29-6-4-10-10-11-16-8 8-22 11-37 16z"/><path fill="none" d="M46 55l7-3M74 55l-7-3M53 76c2-3 4-3 7-1s5 2 7-1"/><path fill="#d9e5ff" stroke-width="2.4" d="M97 34c5 7 7 10 7 14a7 7 0 0 1-14 0c0-4 2-7 7-14z"/></g><circle cx="49" cy="63" r="2.6" fill="#1f3355"/><circle cx="69" cy="63" r="2.6" fill="#1f3355"/></svg></span><small>社員さん</small></div>
+        <div><p class="worry-think"><span><span class="ib">なんで、</span><span class="ib">聞かないんだろう。</span><br><span class="ib">なんで、</span><span class="ib">言わないんだろう。</span></span></p><span class="worry-face"><svg viewBox="0 0 120 120" aria-hidden="true"><g stroke="#1f3355" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path fill="#6f9cc9" d="M20 122c2-18 14-25 28-28h24c14 3 26 10 28 28z"/><path fill="#fff" d="M46 94l14 14 14-14-5-6H51z"/><path fill="#f5c542" d="M55 107l5-4 5 4-2 15h-6z"/><path fill="#fde6c6" d="M51 78v13c3 7 15 7 18 0V78z"/><circle fill="#fde6c6" cx="32" cy="59" r="6.5"/><circle fill="#fde6c6" cx="88" cy="59" r="6.5"/><path fill="#fde6c6" d="M34 50c0-15 9-22 26-22s26 7 26 22v10c0 16-11 26-26 26S34 76 34 60z"/><path fill="#8fb6d9" d="M34 56c-7-14-3-29 9-32 5-9 25-11 33-3 13 1 18 18 10 35-1-8-3-12-6-15-12 3-27 3-39-1-4 4-6 8-7 16z"/><path fill="none" d="M44 53c3-1 5-1 8 0M67 48c3-3 6-3 9-1M60 60c1 4 2 6-1 7M55 76c4-2 7-2 11 0"/></g><circle cx="49" cy="60" r="2.6" fill="#1f3355"/><circle cx="71" cy="60" r="2.6" fill="#1f3355"/></svg></span><small>経営者さん</small></div>
+      </div>
+      <p>書く側は、文句だと思われないか、忙しいのに迷惑じゃないかと、手が止まります。待つ側には、その迷いが見えません。どちらにも、悪気はないんです。だから、気をつかわずに入れられて、気軽に使えるところまで、仕組みにする必要があると考えました。</p>
     </div>
   </div>
 </section>
