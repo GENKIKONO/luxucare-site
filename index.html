@@ -181,13 +181,24 @@ header{
 
 /* ===== どうすれば重なるか ===== */
 .overlap{padding-bottom:40px}
-.overlap-pic{display:flex;align-items:center;justify-content:center;gap:clamp(6px,2vw,18px)}
-.overlap-pic .avatar{width:clamp(48px,14vw,68px);height:clamp(48px,14vw,68px)}
-.overlap-board{background:#fff;border:2.5px solid var(--line);border-radius:18px;padding:14px clamp(8px,3vw,26px) 10px;text-align:center;box-shadow:5px 5px 0 rgba(51,57,74,.12)}
-.overlap-board>div{display:flex;align-items:center;justify-content:center;gap:clamp(2px,1vw,10px)}
-.overlap-board svg{width:clamp(38px,11vw,64px);height:auto}
-.overlap-board i{font-style:normal;font-weight:900;font-size:15px;color:var(--blue)}
-.overlap-board b{display:block;font-size:12.5px;line-height:1.9;margin-top:4px}
+.overlap .nb,.ib{display:inline-block}
+.memo{max-width:560px;margin:0 auto;background:#fff;border:2.5px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:5px 5px 0 rgba(51,57,74,.12)}
+.memo-who{display:flex;align-items:center;gap:10px;padding:10px 18px;background:var(--beige);border-bottom:2.5px solid var(--line);font-weight:900;font-size:13px}
+.memo-row{padding:14px 20px}
+.memo-row b{font-size:11.5px;color:#7d859a;letter-spacing:.1em}
+.memo-row p{font-size:14px;line-height:2}
+.memo-row.think{background:var(--blue-pale);border-top:2px dashed #b9c8ee}
+.memo-row.think b{color:var(--blue-deep)}
+.memo-row.think p{font-size:16px;font-weight:700}
+.memo-next{text-align:center;font-weight:900;font-size:13.5px;letter-spacing:.1em;margin:22px 0 14px}
+.memo-next::after{content:"▼";display:block;font-size:13px;line-height:1.2;color:var(--blue)}
+.memo-voices{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.memo-ex{text-align:center;font-size:11.5px;color:#7d859a;margin-top:12px}
+.overlap-key{text-align:center;font-weight:900;font-size:clamp(22px,6.2vw,32px);line-height:1.8;letter-spacing:.05em;margin-top:52px}
+.overlap-key+.overlap-lead{margin-top:12px}
+.worry{max-width:660px;margin:44px auto 0;background:#fff;border:2px dashed #c6cddd;border-radius:20px;padding:26px 24px}
+.worry h3{text-align:center;font-weight:900;font-size:clamp(18px,5vw,22px);line-height:1.8;margin-bottom:8px}
+.worry p{font-size:13.5px;line-height:2.2;color:var(--body)}
 .overlap-lead{font-size:14px;line-height:2.3;color:var(--body);max-width:560px;margin:30px auto 28px}
 
 /* ===== サービス ===== */
@@ -202,12 +213,7 @@ header{
 .waku .waku-sub{text-align:center;font-size:12.5px;color:var(--body);margin-bottom:18px}
 .waku p{font-size:13.5px;line-height:2.2}
 .waku .pic{margin:6px 0 16px}
-.waku .pic svg{width:min(210px,58vw)}
-.pills{display:flex;flex-direction:column;gap:10px;margin:18px 0}
-.pill{
-  background:#fff;border-radius:999px;text-align:center;font-weight:700;font-size:13px;
-  padding:11px 14px;border:1.5px solid rgba(79,125,240,.35);
-}
+.waku .hub-pic>svg{display:block;width:min(210px,58vw);margin:0 auto}
 .waku-link{
   display:block;text-align:center;font-weight:900;font-size:15px;color:var(--blue-deep);
   text-decoration:none;margin-top:20px;letter-spacing:.1em;
@@ -225,6 +231,13 @@ header{
   font-size:12.5px;color:var(--body);line-height:2.05;margin-top:22px;
 }
 .after-note svg{width:30px;height:30px;flex-shrink:0;margin-top:4px}
+
+.hub-pic>div{display:flex;justify-content:center;gap:14px;margin-bottom:8px}
+.hub-pic .avatar{width:52px;height:52px}
+.hub-rows{margin-top:22px;display:grid;gap:18px}
+.hub-rows>div{border-top:2px dashed #b9c8ee;padding-top:16px}
+.hub-rows h4{font-weight:900;font-size:16px;line-height:1.8;letter-spacing:.04em}
+.hub-rows p{color:var(--body)}
 
 /* ===== 結: 代表ストーリー ===== */
 .story{display:flex;flex-direction:column;gap:26px;margin-top:8px}
@@ -548,32 +561,32 @@ a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
       <h2>じゃあ、どうすれば重なる？</h2>
       <svg viewBox="0 0 170 14"><path d="M6 9c30-6 60 4 82-2 24-6 50 2 76-1"/></svg>
     </div>
-    <div class="overlap-pic rv" role="img" aria-label="二人が、丸と四角の両方の見え方を並べて、同じ円柱だと分かった絵">
-      <span class="avatar av-owner"></span>
-      <div class="overlap-board">
-        <div>
-          <svg viewBox="0 0 60 60"><circle class="f-soft" cx="30" cy="30" r="20" stroke="#33394a" stroke-width="2.5"/></svg><i>＋</i>
-          <svg viewBox="0 0 60 60"><rect class="f-soft" x="11" y="9" width="38" height="42" stroke="#33394a" stroke-width="2.5" stroke-linejoin="round"/></svg><i>→</i>
-          <svg viewBox="0 0 60 60"><path class="f-soft" d="M12 16v28c0 4 8 8 18 8s18-4 18-8V16z"/><path class="st" d="M12 16v28c0 4 8 8 18 8s18-4 18-8V16"/><ellipse class="f-white" cx="30" cy="16" rx="18" ry="8" stroke="#33394a" stroke-width="2.5"/></svg>
-        </div>
-        <b>同じものを、見ていたんですね</b>
-      </div>
-      <span class="avatar"><svg viewBox="0 0 120 120"><use href="#staff"/></svg></span>
+    <p class="overlap-lead rv">仕事の感じ方や見方は、人それぞれです。だから、普段の仕事の中で、作業の記録と一緒に、そのとき自分が考えたことも残していきます。</p>
+
+    <div class="memo rv">
+      <div class="memo-who"><span class="avatar" role="img" aria-label="社員さん"><svg viewBox="0 0 120 120"><use href="#staff"/></svg></span><span>社員さんの、ある日の記録</span></div>
+      <div class="memo-row"><b>したこと</b><p>見積もりを作成。外注を1社追加。</p></div>
+      <div class="memo-row think"><b>考えたこと</b><p>納期が短い。急いで雑になるより、手を借りて、いつもの仕上がりを守りたい。</p></div>
     </div>
-    <p class="overlap-lead rv">見え方を、無理にそろえる必要はありません。お互いに何を見て、なぜそう考えたのか。それを同じ場所で確かめられれば、違う見え方も重なりやすくなります。</p>
-    <div class="vals rv">
-      <div class="val-row">
-        <h5><i>一</i>見ていたものを残す。</h5>
-        <p>頭の中にあるままでは、ほかの人には見えません。仕事で使った資料や記録を、そのまま残しておきます。</p>
+    <p class="memo-next rv">これを読むと</p>
+    <div class="memo-voices rv">
+      <div class="msg">
+        <span class="avatar av-owner" role="img" aria-label="経営者さん"></span>
+        <div><span class="who-tag">経営者さん</span><div class="bubble">仕上がりを大事に考えて、決めてくれていたんですね。</div></div>
       </div>
-      <div class="val-row">
-        <h5><i>二</i>理由も一緒に残す。</h5>
-        <p>結果だけでなく、「なぜ、そうしたのか」も残しておく。そうすれば、「いつもの」の中身も伝わりやすくなります。</p>
+      <div class="msg me">
+        <span class="avatar av-kono" role="img" aria-label="LuxuCare 河野"></span>
+        <div><span class="who-tag" style="text-align:right">LuxuCare 河野</span><div class="bubble">その考え方、ほかの仕事でも活かせそうですね。</div></div>
       </div>
-      <div class="val-row">
-        <h5><i>三</i>誰でも確かめられる。</h5>
-        <p>忙しい人に聞けなくても、元の資料を見て確かめられる。話すときも、同じものを見ながら始められます。</p>
-      </div>
+    </div>
+    <p class="memo-ex rv">※ 説明のためにつくった例です</p>
+
+    <h3 class="overlap-key rv">仕事が、<span class="nb">みんなに分かる状態になる。</span></h3>
+    <p class="overlap-lead rv">すると、「ほかに、こういうこともできるんじゃないか」という話が生まれやすくなります。「この人は、仕事にこういう考えを持っているんだ」と分かって、評価につながることもあります。</p>
+
+    <div class="worry rv">
+      <h3>でも、書くと<span class="nb">角が立ちそう。</span></h3>
+      <p>考えたことを書いたら、文句だと思われないか。こんなことを聞いたら、迷惑じゃないか。そう思うと、手が止まります。だから、気をつかわずに入れられて、気軽に使えるところまで、仕組みにする必要があると考えました。</p>
     </div>
   </div>
 </section>
@@ -583,32 +596,29 @@ a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
   <div class="wrap">
     <div class="q-head rv">
       <span class="en">SERVICES</span>
-      <h2>それをシステムにしたのが、<br>AIOHubです。</h2>
+      <h2><span class="ib">これらを</span><span class="ib">システムにしたのが、</span><br>AIOHubです。</h2>
       <svg viewBox="0 0 170 14"><path d="M6 9c30-6 60 4 82-2 24-6 50 2 76-1"/></svg>
     </div>
 
     <div class="waku rv">
       <div class="waku-in">
         <h3>AIOHub</h3>
-        <p class="waku-sub">エーアイオーハブ — 会社の経験を、次の仕事に。</p>
+        <p class="waku-sub">エーアイオーハブ — <span class="ib">会社の経験を、次の仕事に。</span></p>
         <div class="pic">
-          <!-- スマホとチャット -->
-          <svg viewBox="0 0 210 130" aria-hidden="true">
-            <rect class="f-white" x="70" y="12" width="70" height="108" rx="12" stroke="#33394a" stroke-width="2.5"/>
-            <path class="st" d="M95 20h20"/>
-            <rect class="f-soft" x="78" y="32" width="40" height="16" rx="8"/>
-            <rect class="f-white" x="92" y="54" width="40" height="16" rx="8" stroke="#33394a" stroke-width="2"/>
-            <rect class="f-soft" x="78" y="76" width="46" height="16" rx="8"/>
-            <circle class="st" cx="105" cy="106" r="6"/>
-            <path class="st-b" d="M150 40c10 2 16 8 18 16M155 28c14 4 22 12 25 24" />
-            <path class="st-b" d="M60 40c-10 2-16 8-18 16M55 28c-14 4-22 12-25 24"/>
-          </svg>
+          <!-- みんなで一冊のノートを囲む -->
+          <div class="hub-pic" role="img" aria-label="三人が、同じ一冊のノートを囲んでいる絵">
+            <div><span class="avatar av-owner"></span><span class="avatar"><svg viewBox="0 0 120 120"><use href="#staff"/></svg></span><span class="avatar av-kono"></span></div>
+            <svg viewBox="0 0 210 84"><path class="f-white" d="M105 18C84 6 52 6 22 12v58c30-6 62-6 83 6 21-12 53-12 83-6V12c-30-6-62-6-83 6z" stroke="#33394a" stroke-width="2.5" stroke-linejoin="round"/><path class="st" d="M105 18v58"/><path class="st-b" d="M38 28c16-2 34-2 50 3M38 42c16-2 34-2 50 3M38 56c10-1 20-1 30 1M122 31c16-5 34-5 50-3M122 45c16-5 34-5 50-3"/></svg>
+          </div>
         </div>
-        <p>忘れた、分からない、でも忙しそうで聞きづらい。AIOHubは、そうした遠慮や聞き直しで仕事が滞るのを防ぐサービスです。日報や見積書、写真を入れておけば、前の仕事の経緯や理由を、気兼ねなくいつでも確かめられます。</p>
-        <div class="pills">
-          <div class="pill">資料は、分類せずそのまま入れるだけ</div>
-          <div class="pill">答えには、根拠の資料と日付がつく</div>
-          <div class="pill">確かめて公開した情報は、人にもAIにも読めるページに</div>
+        <p>いつもの仕事の中で、作ったものや考えたことを入れていく。その積み重ねで、みんなの仕事がつながり、次の仕事に活かせるようになります。</p>
+        <div class="hub-rows">
+          <div><h4>いつもの仕事を、そのまま。</h4>
+          <p>日報も、写真も、見積書も、ひとことのメモも。きれいにまとめなくても、そのまま入れられます。</p></div>
+          <div><h4>書きづらいことも、残しやすく。</h4>
+          <p>全員に見せるもの、限られた人にだけ見せるもの。資料ごとに、見える範囲を分けられます。</p></div>
+          <div><h4>聞きづらいことも、気軽に。</h4>
+          <p>「あのとき、どうしてこうしたんだっけ？」と、普段の言葉で聞いてください。残っている記録をもとに、AIが答えます。</p></div>
         </div>
         <!-- ▼画像スロット: AIOHubの実際の画面スクリーンショット（任意）
         <figure class="photo">
