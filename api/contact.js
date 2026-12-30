@@ -1,4 +1,4 @@
-// お問合せフォームの内容を info@luxucare.co.jp へメールで届ける（Vercel Functions）
+// お問い合わせフォームの内容を info@luxucare.co.jp へメールで届ける（Vercel Functions）
 // 送信には Cloudflare Email Service の REST API を使う
 // 必要な環境変数:
 //   CLOUDFLARE_ACCOUNT_ID  … Cloudflare のアカウント ID
@@ -37,7 +37,7 @@ module.exports = async (req, res) => {
         from: FROM,
         to: TO,
         reply_to: email,
-        subject: `【ホームページ】${name}様からのお問合せ`,
+        subject: `【ホームページ】${name}様からのお問い合わせ`,
         text: `お名前: ${name}\n会社名: ${company || '（未記入）'}\nメール: ${email}\n\n${message}`,
       }),
     });
